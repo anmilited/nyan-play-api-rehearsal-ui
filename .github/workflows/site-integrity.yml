@@ -33,6 +33,8 @@ jobs:
               bootstrap: 'https://nyan-play-tokenless-qa-20261212-f37dytdu9-anmilited-2762.vercel.app/source.json',
               preview: 'https://nyan-play-tokenless-qa-20261212-4ul2y4imx-anmilited-2762.vercel.app/source.json',
               panel: 'https://anmilited.github.io/nyan-play-api-rehearsal-ui/panel/',
+              panelIndex: 'https://anmilited.github.io/nyan-play-api-rehearsal-ui/panel/index.html',
+              panelAlternate: 'https://anmilited.github.io/nyan-play-api-rehearsal-ui/panel/index.html?rehearsal=20261212-4b4e4f8',
             };
             for (const [name, url] of Object.entries(targets)) {
               const r = await fetch(url, { credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(15000) });
