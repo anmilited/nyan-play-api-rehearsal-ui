@@ -1,0 +1,9 @@
+{
+  "mode": "manual-early-safety-close; independent-watchdog-still-armed",
+  "request_started_at": "2026-12-11T16:52:51.737798+00:00",
+  "settings_readback_at": "2026-12-11T16:52:53.199528+00:00",
+  "provider_updated_at_ms": 1797007972997,
+  "ssoProtection": {
+    "deploymentType": "all"
+  }
+}

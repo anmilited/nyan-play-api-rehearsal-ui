@@ -1,0 +1,13 @@
+{
+  "reported_device": "CEO iPhone Safari",
+  "device_model": null,
+  "ios_version": null,
+  "safari_version": null,
+  "user_reported_rows_passed": 4,
+  "received_result_file_sha256": "24726ec4e264537ee5f7a3385c464c8fd02b36e901d3dae96bc16ffa15044caf",
+  "voiceover": "not_reported",
+  "magnification_rotation_offline": "not_reported",
+  "initial_normal_url": "user-reported-404",
+  "alternate_index_query_url": "user-confirmed-opened",
+  "root_cause": "unconfirmed; CDN max-age=600 observed"
+}

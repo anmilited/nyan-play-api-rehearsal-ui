@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-11T16:56:49.404118+00:00",
+  "temporary_project_absent": true,
+  "temporary_oidc_policy_deleted_and_not_found": true,
+  "existing_research_selected_settings_identical": true,
+  "existing_research_sso": {
+    "deploymentType": "all"
+  },
+  "plan": "hobby",
+  "usage": [
+    {
+      "name": "CDN Requests",
+      "product": "cdn-requests",
+      "metric": "edge_requests",
+      "used": 2756,
+      "included": 1000000,
+      "limit": 1000000,
+      "unit": "requests",
+      "percentUsed": 0.2756,
+      "period": "rolling_30_days",
+      "overage": "blocked"
+    },
+    {
+      "name": "Active CPU",
+      "product": "active-cpu",
+      "metric": "fluid_cpu_duration",
+      "used": 0.010330277777777779,
+      "included": 4,
+      "limit": 4,
+      "unit": "hours",
+      "percentUsed": 0.25825694444444447,
+      "period": "rolling_30_days",
+      "overage": "blocked"
+    },
+    {
+      "name": "Fast Data Transfer",
+      "product": "fast-data-transfer",
+      "metric": "fast_data_transfer",
+      "used": 0.030437815,
+      "included": 100,
+      "limit": 100,
+      "unit": "GB",
+      "percentUsed": 0.030437815,
+      "period": "rolling_30_days",
+      "overage": "blocked"
+    },
+    {
+      "name": "Fast Origin Transfer",
+      "product": "fast-origin-transfer",
+      "metric": "fast_origin_transfer",
+      "used": 0.001760504,
+      "included": 10,
+      "limit": 10,
+      "unit": "GB",
+      "percentUsed": 0.01760504,
+      "period": "rolling_30_days",
+      "overage": "blocked"
+    },
+    {
+      "name": "Function Invocations",
+      "product": "function-invocations",
+      "metric": "function_invocations",
+      "used": 154,
+      "included": 1000000,
+      "limit": 1000000,
+      "unit": "invocations",
+      "percentUsed": 0.0154,
+      "period": "rolling_30_days",
+      "overage": "blocked"
+    },
+    {
+      "name": "Provisioned Memory",
+      "product": "provisioned-memory",
+      "metric": "fluid_duration",
+      "used": 0.00915456,
+      "included": 360,
+      "limit": 360,
+      "unit": "GB Hrs",
+      "percentUsed": 0.0025429333333333334,
+      "period": "rolling_30_days",
+      "overage": "blocked"
+    }
+  ]
+}

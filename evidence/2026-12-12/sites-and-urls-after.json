@@ -1,0 +1,40 @@
+{
+  "run_id": 48830502921,
+  "jobs": [
+    {
+      "name": "read-only",
+      "status": "completed",
+      "conclusion": "success",
+      "annotations": [
+        {
+          "title": "Sanitized shutdown check",
+          "message": "{\"target\":\"panelAlternate\",\"http\":404,\"pass\":true,\"at\":\"2026-12-11T16:55:55.868Z\"}"
+        },
+        {
+          "title": "Sanitized shutdown check",
+          "message": "{\"target\":\"panelIndex\",\"http\":404,\"pass\":true,\"at\":\"2026-12-11T16:55:55.848Z\"}"
+        },
+        {
+          "title": "Sanitized shutdown check",
+          "message": "{\"target\":\"panel\",\"http\":404,\"pass\":true,\"at\":\"2026-12-11T16:55:55.807Z\"}"
+        },
+        {
+          "title": "Sanitized shutdown check",
+          "message": "{\"target\":\"preview\",\"http\":404,\"pass\":true,\"at\":\"2026-12-11T16:55:55.796Z\"}"
+        },
+        {
+          "title": "Sanitized shutdown check",
+          "message": "{\"target\":\"bootstrap\",\"http\":404,\"pass\":true,\"at\":\"2026-12-11T16:55:55.391Z\"}"
+        },
+        {
+          "title": "Sanitized site integrity",
+          "message": "{\"site\":\"nyan-portal\",\"status\":200,\"bytes\":38264,\"htmlSha256\":\"dc1154a4386766828ff7a06adae1a4b3b3add0155b5396e539150fe86b7f4855\",\"at\":\"2026-12-11T16:55:55.321Z\"}"
+        },
+        {
+          "title": "Sanitized site integrity",
+          "message": "{\"site\":\"nyan-play\",\"status\":200,\"bytes\":6307,\"htmlSha256\":\"468e454332d2f3fcbebf8a669449a38fee6b7a93e1c4618000285e4c1335e627\",\"at\":\"2026-12-11T16:55:55.034Z\"}"
+        }
+      ]
+    }
+  ]
+}

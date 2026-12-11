@@ -1,0 +1,14 @@
+{
+  "source_sha": "1ee8d1907215ab3861ed85cb6c537081f50d9666",
+  "independent_code_sha256": "063b0d3b78d6fc2e0f7547cfef5320536b976fa90eca23b2457314a2e26e4a5c",
+  "bundle_files_sha256": {
+    "api/research-report.mjs": "95d3aac8c052f17522c35cacb869243c8df77f61032311fe6c4a3f44379c76fa",
+    "package-lock.json": "fb9196e105edd918187155bc6cdca0b16ada8ab959289ce316de9488e0be1c24",
+    "package.json": "7bc4446455d86e971675c86abd027ec6a828b9c00fe5aab69c34a6fd2227d9da",
+    "public/source.json": "fbb161174656e16b378ae85e0c8daa865e93f5a2df5d38dead290c4524e10c71",
+    "rehearsal/contract.mjs": "c302458f4f7ee56800848c8398621e43fdbc160541b9809635c3bcec764a538a",
+    "server/closed-rehearsal.mjs": "2d5664c2220c6ac9b570cbdfdc3802e834ef38718e0c04cf286d5a2490576d00",
+    "vercel.json": "a78aea8ca2c6caade19cab261dc426549d87c3ddea9a051e1447df1892df028b"
+  },
+  "bundle_inventory_sha256": "52a7734683231c57a710e6c6216019055a12adc9481f06c43754be3782707c0d"
+}

@@ -1,0 +1,6 @@
+{
+  "public_file_count": 7,
+  "credential_pattern_matches": 0,
+  "storage_or_secret_access_matches": 0,
+  "limitation": "Static pattern checks plus source/config review; not a proof against arbitrary encoded secrets."
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": 48828090512,
+  "jobs": [
+    {
+      "name": "anonymous-read (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "annotations": [
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"linux\",\"path\":\"panel/config.mjs\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"MISS\",\"date\":\"Fri, 11 Dec 2026 16:43:08 GMT\",\"etag\":\"W/\\\"6b1c2578-196\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:52 GMT\",\"content-type\":\"text/javascript; charset=utf-8\"},\"bytes\":406,\"sha256\":\"eb6104c5148c37afe8d306e08cf85a27303952b8b49830405e76ca47ac0af34a\",\"content\":\"other\",\"at\":\"2026-12-11T16:43:08.728Z\"}"
+        },
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"linux\",\"path\":\"panel/index.html?rehearsal=20261212-4b4e4f8\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"HIT\",\"date\":\"Fri, 11 Dec 2026 16:43:08 GMT\",\"etag\":\"W/\\\"6b1c2577-f80\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:51 GMT\",\"content-type\":\"text/html; charset=utf-8\"},\"bytes\":3968,\"sha256\":\"60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9\",\"content\":\"rehearsal-panel\",\"at\":\"2026-12-11T16:43:08.657Z\"}"
+        },
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"linux\",\"path\":\"panel/index.html\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"MISS\",\"date\":\"Fri, 11 Dec 2026 16:43:08 GMT\",\"etag\":\"W/\\\"6b1c2577-f80\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:51 GMT\",\"content-type\":\"text/html; charset=utf-8\"},\"bytes\":3968,\"sha256\":\"60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9\",\"content\":\"rehearsal-panel\",\"at\":\"2026-12-11T16:43:08.638Z\"}"
+        },
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"linux\",\"path\":\"panel/\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"MISS\",\"date\":\"Fri, 11 Dec 2026 16:43:08 GMT\",\"etag\":\"W/\\\"6b1c2577-f80\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:51 GMT\",\"content-type\":\"text/html; charset=utf-8\"},\"bytes\":3968,\"sha256\":\"60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9\",\"content\":\"rehearsal-panel\",\"at\":\"2026-12-11T16:43:08.561Z\"}"
+        }
+      ]
+    },
+    {
+      "name": "anonymous-read (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "annotations": [
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"win32\",\"path\":\"panel/config.mjs\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"MISS\",\"date\":\"Fri, 11 Dec 2026 16:43:12 GMT\",\"etag\":\"W/\\\"6b1c2577-196\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:51 GMT\",\"content-type\":\"text/javascript; charset=utf-8\"},\"bytes\":406,\"sha256\":\"eb6104c5148c37afe8d306e08cf85a27303952b8b49830405e76ca47ac0af34a\",\"content\":\"other\",\"at\":\"2026-12-11T16:43:12.850Z\"}"
+        },
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"win32\",\"path\":\"panel/index.html?rehearsal=20261212-4b4e4f8\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"HIT\",\"date\":\"Fri, 11 Dec 2026 16:43:12 GMT\",\"etag\":\"W/\\\"6b1c2577-f80\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:51 GMT\",\"content-type\":\"text/html; charset=utf-8\"},\"bytes\":3968,\"sha256\":\"60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9\",\"content\":\"rehearsal-panel\",\"at\":\"2026-12-11T16:43:12.824Z\"}"
+        },
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"win32\",\"path\":\"panel/index.html\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"MISS\",\"date\":\"Fri, 11 Dec 2026 16:43:12 GMT\",\"etag\":\"W/\\\"6b1c2577-f80\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:51 GMT\",\"content-type\":\"text/html; charset=utf-8\"},\"bytes\":3968,\"sha256\":\"60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9\",\"content\":\"rehearsal-panel\",\"at\":\"2026-12-11T16:43:12.811Z\"}"
+        },
+        {
+          "title": "Sanitized anonymous Pages diagnosis",
+          "message": "{\"runner\":\"win32\",\"path\":\"panel/\",\"http\":200,\"headers\":{\"cache-control\":\"max-age=600\",\"age\":\"0\",\"x-cache\":\"MISS\",\"date\":\"Fri, 11 Dec 2026 16:43:12 GMT\",\"etag\":\"W/\\\"6b1c2578-f80\\\"\",\"last-modified\":\"Fri, 11 Dec 2026 16:31:52 GMT\",\"content-type\":\"text/html; charset=utf-8\"},\"bytes\":3968,\"sha256\":\"60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9\",\"content\":\"rehearsal-panel\",\"at\":\"2026-12-11T16:43:12.636Z\"}"
+        }
+      ]
+    }
+  ]
+}

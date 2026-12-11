@@ -1,0 +1,19 @@
+{
+  "run_id": 48824801751,
+  "conclusion": "success",
+  "head_sha": "6358865ccc6ce127bee78ef486784555ba7713e4",
+  "annotations": [
+    {
+      "title": "Sanitized watchdog ui-closed",
+      "message": "{\"at\":\"2026-12-11T16:25:53.101Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"status\":404,\"result\":\"PASS\"}"
+    },
+    {
+      "title": "Sanitized watchdog preflight",
+      "message": "{\"at\":\"2026-12-11T16:25:45.256Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"result\":\"PASS\",\"mechanism\":\"project-specific-sso-restore-and-404-pages-deployment\"}"
+    },
+    {
+      "title": "Sanitized watchdog cleanup",
+      "message": "{\"at\":\"2026-12-11T16:25:45.251Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"protectionRestoreStatus\":200,\"projectReadbackStatus\":200,\"protectionAll\":true}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ui_source_sha": "4b4e4f8fa232c329e84a1a5e919c65f0d40a8dd6",
+  "public_files_sha256": {
+    "contract.mjs": "c302458f4f7ee56800848c8398621e43fdbc160541b9809635c3bcec764a538a",
+    "panel/config.mjs": "eb6104c5148c37afe8d306e08cf85a27303952b8b49830405e76ca47ac0af34a",
+    "panel/index.html": "60ac8969c5cb1a53fd09738da8890cad67e2876088ed3a6f86101d81ab130cd9",
+    "panel/panel.mjs": "4199bcdd3e0e595b0a5a3bc7c357b46be9fa03f880afef0f2c8214c15258689d",
+    "panel/runner.mjs": "0c6b3d4b0bf3413491fb500467dd5b860e956f11fdefd7dc43503b80f507e62c",
+    "panel/style.css": "47a980e5cb65795f8b4218cef601546493c007e52b3e4654b76dd290cdbaea7c",
+    "source.json": "d10e58e846b023f1fb92dea1bcf50e3edbae631ae9e952f343493e4f453147b3"
+  },
+  "inventory_sha256": "f23efa15b7c70d3bf3938b35d1d60d8adfda62fad7b0134b60eea0c261470174"
+}

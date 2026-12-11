@@ -1,0 +1,8 @@
+{
+  "scope": "independent UI repository only",
+  "delete_http": "HTTP/2.0 403 Forbidden",
+  "delete_exit": 1,
+  "config_readback_exit": 0,
+  "remaining_build_type": "workflow",
+  "effective_shutdown": "404-only deployment already verified by independent watchdog"
+}

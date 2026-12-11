@@ -1,0 +1,41 @@
+{
+  "verdict": "PASS for closed public API rehearsal, CEO Safari basic QA, and withdrawal; residual checks listed separately",
+  "api_public_upper_bound_seconds": 1161.806,
+  "ui_removed_seconds_after_api_open": 1198.227,
+  "existing_html_sha256_identical": {
+    "nyan-portal": "dc1154a4386766828ff7a06adae1a4b3b3add0155b5396e539150fe86b7f4855",
+    "nyan-play": "468e454332d2f3fcbebf8a669449a38fee6b7a93e1c4618000285e4c1335e627"
+  },
+  "closed_urls": [
+    {
+      "target": "panelAlternate",
+      "http": 404,
+      "pass": true,
+      "at": "2026-12-11T16:55:55.868Z"
+    },
+    {
+      "target": "panelIndex",
+      "http": 404,
+      "pass": true,
+      "at": "2026-12-11T16:55:55.848Z"
+    },
+    {
+      "target": "panel",
+      "http": 404,
+      "pass": true,
+      "at": "2026-12-11T16:55:55.807Z"
+    },
+    {
+      "target": "preview",
+      "http": 404,
+      "pass": true,
+      "at": "2026-12-11T16:55:55.796Z"
+    },
+    {
+      "target": "bootstrap",
+      "http": 404,
+      "pass": true,
+      "at": "2026-12-11T16:55:55.391Z"
+    }
+  ]
+}

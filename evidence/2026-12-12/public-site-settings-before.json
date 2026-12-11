@@ -1,0 +1,22 @@
+{
+  "game_pages": {
+    "verified": false,
+    "reason": "read_denied"
+  },
+  "portal_pages": {
+    "verified": true,
+    "html_url": "https://anmilited.github.io/nyan-portal/",
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "cname": null,
+    "https_enforced": true
+  },
+  "portal_repo": {
+    "verified": true,
+    "branch": "main",
+    "sha": "ce70b476cacffbf04835af29c92693e0bc2cbbe2"
+  }
+}

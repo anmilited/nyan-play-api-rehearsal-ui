@@ -1,0 +1,49 @@
+{
+  "run_id": 48826314291,
+  "conclusion": "success",
+  "status": "completed",
+  "head_sha": "4b4e4f8fa232c329e84a1a5e919c65f0d40a8dd6",
+  "annotations": [
+    {
+      "title": "Sanitized public probe summary",
+      "message": "{\"result\":\"PASS\",\"mode\":\"public\",\"at\":\"2026-12-11T16:34:06.638Z\",\"rows\":9}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"edge_rate_limit\",\"pass\":true,\"edge429\":9,\"handler429\":0,\"maximumBurstRequests\":32}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"real_browser_cross_origin_panel\",\"pass\":true,\"browser\":\"headless-chromium\",\"rows\":[{\"id\":\"https_and_configuration\",\"pass\":true,\"http\":null},{\"id\":\"manifest_identity\",\"pass\":true,\"http\":200},{\"id\":\"explicit_options\",\"pass\":true,\"http\":204},{\"id\":\"post_stays_closed\",\"pass\":true,\"http\":503}]}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"pages_screen_https\",\"pass\":true,\"http\":200}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"authorization_rejected\",\"pass\":true,\"http\":403}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"cookie_rejected\",\"pass\":true,\"http\":403}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"invalid_origin_rejected\",\"pass\":true,\"http\":403}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"post_collection_closed\",\"pass\":true,\"http\":503}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"options_cors\",\"pass\":true,\"http\":204}"
+    },
+    {
+      "title": "Sanitized public probe",
+      "message": "{\"id\":\"anonymous_manifest_identity\",\"pass\":true,\"http\":200,\"sourceSha\":\"1ee8d1907215ab3861ed85cb6c537081f50d9666\",\"codeHash\":\"063b0d3b78d6fc2e0f7547cfef5320536b976fa90eca23b2457314a2e26e4a5c\"}"
+    }
+  ],
+  "completed_at": "2026-12-11T16:34:09Z"
+}

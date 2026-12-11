@@ -1,0 +1,35 @@
+{
+  "schema": "nyan-play-closed-api-qa-v1",
+  "panelSourceSha": "1ee8d1907215ab3861ed85cb6c537081f50d9666",
+  "apiSourceSha": "1ee8d1907215ab3861ed85cb6c537081f50d9666",
+  "codeSha256": "063b0d3b78d6fc2e0f7547cfef5320536b976fa90eca23b2457314a2e26e4a5c",
+  "startedAt": "2026-12-11T16:46:49.385Z",
+  "execution": "configured-public-target-unattested",
+  "passed": true,
+  "rows": [
+    {
+      "id": "https_and_configuration",
+      "pass": true,
+      "http": null,
+      "code": "ready"
+    },
+    {
+      "id": "manifest_identity",
+      "pass": true,
+      "http": 200,
+      "code": "matched"
+    },
+    {
+      "id": "explicit_options",
+      "pass": true,
+      "http": 204,
+      "code": "cors_matched"
+    },
+    {
+      "id": "post_stays_closed",
+      "pass": true,
+      "http": 503,
+      "code": "collection_disabled"
+    }
+  ]
+}

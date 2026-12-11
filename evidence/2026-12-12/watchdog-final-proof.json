@@ -1,0 +1,28 @@
+{
+  "run_id": 48825953374,
+  "jobs": [
+    {
+      "name": "watchdog",
+      "status": "completed",
+      "conclusion": "success",
+      "annotations": [
+        {
+          "title": "Sanitized watchdog ui-closed",
+          "message": "{\"at\":\"2026-12-11T16:53:29.621Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"status\":404,\"result\":\"PASS\"}"
+        },
+        {
+          "title": "Sanitized watchdog cleanup",
+          "message": "{\"at\":\"2026-12-11T16:53:22.349Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"protectionRestoreStatus\":200,\"projectReadbackStatus\":200,\"protectionAll\":true,\"anonymousStatus\":302,\"anonymousBlocked\":true}"
+        },
+        {
+          "title": "Sanitized watchdog cleanup",
+          "message": "{\"at\":\"2026-12-11T16:53:21.698Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"protectionRestoreStatus\":200,\"projectReadbackStatus\":200,\"protectionAll\":true,\"anonymousStatus\":302,\"anonymousBlocked\":true}"
+        },
+        {
+          "title": "Sanitized watchdog armed",
+          "message": "{\"at\":\"2026-12-11T16:31:47.965Z\",\"projectId\":\"prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6\",\"result\":\"ARMED\",\"deadline\":\"2026-12-11T16:53:21.000Z\"}"
+        }
+      ]
+    }
+  ]
+}
