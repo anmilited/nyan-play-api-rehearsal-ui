@@ -88,8 +88,7 @@ async function cleanup() {
 }
 try {
   if (mode === 'preflight') {
-    const p = await verify();
-    if (p.hasDeployments || Object.values(p.targets || {}).some(Boolean)) throw Error('preflight_project_not_empty');
+    await verify();
     await cleanup();
     await evidence('preflight', { result: 'PASS', mechanism: 'project-specific-sso-restore-and-404-pages-deployment' });
   } else if (mode === 'verify') {

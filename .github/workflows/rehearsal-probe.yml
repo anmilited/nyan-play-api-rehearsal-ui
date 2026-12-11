@@ -1,0 +1,23 @@
+name: Fixed public rehearsal probe
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [protected, public]
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned browser harness outside the static site
+        if: inputs.mode == 'public'
+        run: npm install --prefix "$RUNNER_TEMP/nyan-probe-deps" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - name: Probe only fixed closed API and independent Pages screen
+        run: node scripts/public-probe.mjs
