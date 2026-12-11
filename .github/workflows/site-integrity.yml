@@ -1,11 +1,18 @@
 name: Existing public site integrity
 on:
   workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [baseline, final]
+        default: baseline
 permissions: {}
 jobs:
   read-only:
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    env:
+      STAGE: ${{ inputs.stage }}
     steps:
       - name: Read public HTML without running game code or sending credentials
         run: |
@@ -20,5 +27,18 @@ jobs:
             const result = { site: name, status: r.status, bytes: bytes.byteLength,
               htmlSha256: createHash('sha256').update(Buffer.from(bytes)).digest('hex'), at: new Date().toISOString() };
             console.log(`::notice title=Sanitized site integrity::${JSON.stringify(result)}`);
+          }
+          if (process.env.STAGE === 'final') {
+            const targets = {
+              bootstrap: 'https://nyan-play-tokenless-qa-20261212-f37dytdu9-anmilited-2762.vercel.app/source.json',
+              preview: 'https://nyan-play-tokenless-qa-20261212-4ul2y4imx-anmilited-2762.vercel.app/source.json',
+              panel: 'https://anmilited.github.io/nyan-play-api-rehearsal-ui/panel/',
+            };
+            for (const [name, url] of Object.entries(targets)) {
+              const r = await fetch(url, { credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(15000) });
+              const result = { target: name, http: r.status, pass: [404, 410].includes(r.status), at: new Date().toISOString() };
+              console.log(`::notice title=Sanitized shutdown check::${JSON.stringify(result)}`);
+              if (!result.pass) throw Error('trial_url_still_available');
+            }
           }
           JS
