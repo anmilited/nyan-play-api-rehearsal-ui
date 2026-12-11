@@ -1,0 +1,32 @@
+name: Anonymous Pages cache diagnosis
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous-read:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 3
+    steps:
+      - name: Compare public paths without cookies or browser storage
+        shell: bash
+        run: |
+          node --input-type=module - <<'JS'
+          import { createHash } from 'node:crypto';
+          const base = 'https://anmilited.github.io/nyan-play-api-rehearsal-ui/';
+          for (const path of ['panel/', 'panel/index.html', 'panel/index.html?rehearsal=20261212-4b4e4f8', 'panel/config.mjs']) {
+            try {
+              const r = await fetch(base + path, { credentials: 'omit', redirect: 'manual', headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(15000) });
+              const body = await r.text();
+              const headers = Object.fromEntries(['cache-control', 'age', 'x-cache', 'date', 'etag', 'last-modified', 'content-type'].map(key => [key, r.headers.get(key)]));
+              const result = { runner: process.platform, path, http: r.status, headers, bytes: Buffer.byteLength(body),
+                sha256: createHash('sha256').update(body).digest('hex'),
+                content: body.includes('公開API 停止試験') ? 'rehearsal-panel' : body.includes('There isn') ? 'github-pages-site-missing' : body.includes('File not found') ? 'github-pages-file-missing' : 'other',
+                at: new Date().toISOString() };
+              console.log(`::notice title=Sanitized anonymous Pages diagnosis::${JSON.stringify(result)}`);
+            } catch { console.log(`::error title=Sanitized anonymous Pages diagnosis::${JSON.stringify({ runner: process.platform, path, error: 'transport_failure' })}`); process.exitCode = 1; }
+          }
+          JS
