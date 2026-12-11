@@ -17,6 +17,7 @@ jobs:
   watchdog:
     runs-on: ubuntu-latest
     timeout-minutes: 29
+    environment: github-pages
     env:
       GH_TOKEN: ${{ github.token }}
       MODE: ${{ inputs.mode }}
@@ -29,12 +30,29 @@ jobs:
       - name: Verify and arm independent watchdog
         if: inputs.mode == 'arm'
         run: node scripts/watchdog.mjs verify
-      - name: Wait until deadline and remove public test environment
+      - name: Wait until deadline and protect test API
         if: inputs.mode == 'arm'
         run: node scripts/watchdog.mjs wait
       - name: Retry cleanup after failure or cancellation
         if: always() && inputs.mode == 'arm'
         run: node scripts/watchdog.mjs cleanup
+      - name: Prepare public UI shutdown
+        if: always()
+        run: |
+          mkdir -p closed-ui
+          printf '<!doctype html><html lang="ja"><meta charset="utf-8"><title>試験終了</title><p>この検証は終了しました。</p></html>\n' > closed-ui/404.html
+          touch closed-ui/.nojekyll
+      - name: Upload closed UI
+        if: always()
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: closed-ui
+      - name: Remove public verification screen
+        if: always()
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+      - name: Verify former panel URL returns 404
+        if: always()
+        run: node scripts/watchdog.mjs check-ui
       - name: Save sanitized evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

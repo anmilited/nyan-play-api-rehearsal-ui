@@ -70,29 +70,28 @@ async function cleanup() {
   await authenticate();
   const result = {};
   for (let attempt = 0; attempt < 3; attempt++) {
-    const r = await vercel(`/v9/projects/${config.projectId}`, 'DELETE');
-    result.projectDeleteStatus = r.status;
-    if ([200, 204, 404].includes(r.status)) break;
+    const r = await vercel(`/v9/projects/${config.projectId}`, 'PATCH', { ssoProtection: { deploymentType: 'all' } });
+    result.protectionRestoreStatus = r.status;
+    if ([200, 404].includes(r.status)) break;
     await sleep(2000);
   }
   const p = await vercel(`/v9/projects/${config.projectId}`);
   result.projectReadbackStatus = p.status;
-  // Unpublish only this independent UI, never the game or portal Pages site.
-  const ui = await github('DELETE'); result.pagesDeleteStatus = ui.status;
-  const uiRead = await github('GET'); result.pagesReadbackStatus = uiRead.status;
+  result.protectionAll = p.status === 404 || (p.status === 200 && (await p.json()).ssoProtection?.deploymentType === 'all');
+  if (config.apiOrigin) {
+    const anonymous = await fetch(config.apiOrigin + '/source.json', { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+    result.anonymousStatus = anonymous.status;
+    result.anonymousBlocked = [401, 403, 404, 410].includes(anonymous.status) || (anonymous.status >= 300 && anonymous.status < 400);
+  }
   await evidence('cleanup', result);
-  if (![200, 204, 404].includes(result.projectDeleteStatus) || p.status !== 404 ||
-      ![204, 404].includes(ui.status) || uiRead.status !== 404) throw Error('cleanup_not_verified');
+  if (![200, 404].includes(result.protectionRestoreStatus) || !result.protectionAll || (config.apiOrigin && !result.anonymousBlocked)) throw Error('cleanup_not_verified');
 }
 try {
   if (mode === 'preflight') {
     const p = await verify();
     if (p.hasDeployments || Object.values(p.targets || {}).some(Boolean)) throw Error('preflight_project_not_empty');
     await cleanup();
-    const restored = await github('POST', { build_type: 'workflow' });
-    const page = await github('GET');
-    if (![201, 202, 409].includes(restored.status) || page.status !== 200 || (await page.json()).build_type !== 'workflow') throw Error(`pages_restore_http_${restored.status}`);
-    await evidence('preflight', { result: 'PASS', pagesRestoreStatus: restored.status });
+    await evidence('preflight', { result: 'PASS', mechanism: 'project-specific-sso-restore-and-404-pages-deployment' });
   } else if (mode === 'verify') {
     await verify();
     const deadline = Date.parse(process.env.DEADLINE);
@@ -104,6 +103,16 @@ try {
     while (Date.now() < deadline) await sleep(Math.min(15000, deadline - Date.now()));
     await cleanup();
   } else if (mode === 'cleanup') await cleanup();
+  else if (mode === 'check-ui') {
+    let status;
+    for (let attempt = 0; attempt < 12; attempt++) {
+      status = (await request('https://anmilited.github.io/nyan-play-api-rehearsal-ui/panel/')).status;
+      if (status === 404) break;
+      await sleep(5000);
+    }
+    await evidence('ui-closed', { status, result: status === 404 ? 'PASS' : 'FAIL' });
+    if (status !== 404) throw Error('ui_still_public');
+  }
   else throw Error('invalid_mode');
 } catch (error) {
   // Deliberately omit stack traces and upstream bodies/headers.
