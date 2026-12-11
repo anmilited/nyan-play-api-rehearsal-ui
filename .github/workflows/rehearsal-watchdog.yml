@@ -1,0 +1,44 @@
+name: Rehearsal expiry watchdog
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [preflight, arm]
+        required: true
+      deadline:
+        description: Absolute UTC deadline; arm only, at most 25 minutes ahead
+        required: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode }}
+      DEADLINE: ${{ inputs.deadline }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify OIDC and isolated cleanup permissions
+        if: inputs.mode == 'preflight'
+        run: node scripts/watchdog.mjs preflight
+      - name: Verify and arm independent watchdog
+        if: inputs.mode == 'arm'
+        run: node scripts/watchdog.mjs verify
+      - name: Wait until deadline and remove public test environment
+        if: inputs.mode == 'arm'
+        run: node scripts/watchdog.mjs wait
+      - name: Retry cleanup after failure or cancellation
+        if: always() && inputs.mode == 'arm'
+        run: node scripts/watchdog.mjs cleanup
+      - name: Save sanitized evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sanitized-watchdog-evidence
+          path: evidence/*.json
+          retention-days: 7
