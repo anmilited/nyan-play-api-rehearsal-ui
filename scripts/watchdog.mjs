@@ -53,6 +53,7 @@ async function evidence(name, result) {
   await mkdir('evidence', { recursive: true });
   await writeFile(`evidence/${name}.json`, JSON.stringify(value, null, 2));
   console.log(JSON.stringify(value));
+  console.log(`::notice title=Sanitized watchdog ${name}::${JSON.stringify(value)}`);
 }
 async function verify() {
   await authenticate();
