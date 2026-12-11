@@ -108,5 +108,6 @@ try {
   // Deliberately omit stack traces and upstream bodies/headers.
   const message = /^(?:[a-z_]+(?:_http_\d+)?|pages_restore_http_\d+)$/.test(error.message) ? error.message : 'transport_or_unexpected_failure';
   await evidence('failure', { result: 'FAIL', reason: message });
+  console.log(`::error title=Sanitized watchdog failure::${message}`);
   process.exitCode = 1;
 }
