@@ -1,0 +1,24 @@
+name: Existing public site integrity
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read public HTML without running game code or sending credentials
+        run: |
+          node --input-type=module - <<'JS'
+          import { createHash } from 'node:crypto';
+          for (const name of ['nyan-play', 'nyan-portal']) {
+            const r = await fetch(`https://anmilited.github.io/${name}/`, {
+              credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000),
+            });
+            const bytes = await r.arrayBuffer();
+            if (r.status !== 200 || bytes.byteLength > 1048576) throw Error('public_site_read_failed');
+            const result = { site: name, status: r.status, bytes: bytes.byteLength,
+              htmlSha256: createHash('sha256').update(Buffer.from(bytes)).digest('hex'), at: new Date().toISOString() };
+            console.log(`::notice title=Sanitized site integrity::${JSON.stringify(result)}`);
+          }
+          JS
