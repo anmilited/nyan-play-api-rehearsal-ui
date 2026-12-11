@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://nyan-play-tokenless-qa-20261212-4ul2y4imx-anmilited-2762.vercel.app; base-uri 'none'; form-action 'none'"><title>にゃんプレ 公開API停止試験</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>公開API 停止試験</h1>
+<p role="status">この一時試験は 2026-12-12 01:53:21 JST までに終了します。延長しません。開始時刻は担当者のチャット案内を確認してください。終了後は、このURLが404になることが正常です。</p>
+      <p>
+        研究データを収集しない、停止専用APIの確認画面です。ゲーム・攻略記録・原本・個人情報は送りません。
+      </p>
+      <p id="scope">
+        実配備と接続先は未承認です。接続先が固定されるまで通信しません。
+      </p>
+      <dl>
+        <dt>画面の固定SHA</dt>
+        <dd id="panel-sha"></dd>
+        <dt>試験API</dt>
+        <dd id="api-target"></dd>
+        <dt>APIの固定SHA</dt>
+        <dd id="api-sha"></dd>
+        <dt>停止専用コードのSHA-256</dt>
+        <dd id="api-hash"></dd>
+      </dl>
+      <details>
+        <summary>実行する通信と安全条件</summary>
+        <p>
+          ボタン操作で固定APIのmanifest、明示OPTIONS、固定の合成probe
+          POSTだけを順に確認します。Cookie・認証ヘッダー・referrerは送らず、redirectは拒否します。manifestの固定SHAと停止専用コードhashが一致しなければPOSTしません。自動開始・自動再送・保存領域の読み書きはありません。
+        </p>
+        <p>
+          同一OriginではCORSを証明できません。承認されたGitHub Pages
+          Originでのみ実行できます。ローカルの模擬結果は公開HTTPS実証と区別します。
+        </p>
+      </details>
+      <p id="readiness" role="status" aria-live="polite"></p>
+      <p id="limit">試験は1分に1回です。失敗しても自動再試行しません。</p>
+      <div class="actions">
+        <button id="start" type="button" aria-describedby="limit" disabled>
+          検証開始</button
+        ><button id="copy" type="button" disabled>
+          検証結果をまとめてコピー
+        </button>
+      </div>
+      <h2>検証結果</h2>
+      <ol id="results" aria-label="項目別の検証結果"></ol>
+      <label for="export">コピー用の結果（秘密情報を含まない）</label
+      ><textarea id="export" rows="8" readonly></textarea>
+      <details>
+        <summary>通信できないとき</summary>
+        <p>
+          再ログインやSSO解除はしないでください。APIが認証画面に転送された場合は失敗としてANNへ結果を渡してください。Safariの証明書警告は回避せず、HTTPSやCORSの設定確認を依頼してください。回線を戻しても自動再試験はしません。
+        </p>
+      </details>
+      <details>
+        <summary>iPhone Safari・VoiceOverの確認</summary>
+        <p>
+          配備SHA、端末・iOS・Safari版を記録してください。VoiceOverで見出し・説明・ボタン・項目別結果・状態通知・コピー用欄を確認します。文字拡大、横回転、keyboard/focus、スクロール、二重タップ時の重複実行防止も確認してください。機内モードでの試験失敗後、回線復帰で勝手に通信しないことを確認し、必要なら明示的に再試験します。
+        </p>
+      </details>
+    </main>
+    <script type="module" src="./panel.mjs"></script>
+  </body>
+</html>

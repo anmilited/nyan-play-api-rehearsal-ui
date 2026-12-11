@@ -1,0 +1,83 @@
+:root {
+  font:
+    18px/1.65 system-ui,
+    sans-serif;
+  color: #202838;
+  background: #f4f7fb;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 780px;
+  margin: auto;
+  padding: 20px;
+}
+h1 {
+  font-size: 1.6rem;
+}
+button {
+  font: inherit;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid #264b7d;
+  border-radius: 8px;
+  background: #fff;
+  color: #18345c;
+}
+button:disabled {
+  color: #555;
+  background: #eee;
+  border-color: #777;
+}
+button:focus-visible,
+summary:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0063bf;
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+dd {
+  margin: 0 0 1em;
+  overflow-wrap: anywhere;
+}
+details {
+  background: white;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #7d899b;
+  border-radius: 8px;
+}
+summary {
+  cursor: pointer;
+}
+li {
+  margin: 0.8em 0;
+}
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: 14px/1.5 monospace;
+  min-height: 180px;
+}
+label {
+  display: block;
+}
+#readiness {
+  font-weight: 700;
+}
+* {
+  scroll-margin: 20px;
+}
+@media (max-width: 420px) {
+  main {
+    padding: 14px;
+  }
+  .actions button {
+    width: 100%;
+  }
+}
