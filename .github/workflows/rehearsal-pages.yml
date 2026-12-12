@@ -15,6 +15,20 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restrict panel publication to the armed release window
+        run: |
+          node --input-type=module - <<'JS'
+          import {readFile} from 'node:fs/promises';
+          import {isDeepStrictEqual} from 'node:util';
+          const c = JSON.parse(await readFile('rehearsal-control.json'));
+          const t = Date.parse(c.publicStart);
+          const {config} = await import('./public/panel/config.mjs');
+          if (!(Date.now() >= t && Date.now() < t + 90000) ||
+              c.projectId !== 'prj_BNcN32rE4s1xawrIGCXFJgCyjZhl' ||
+              c.identity?.collection !== false || c.identity?.schema !== 'nyan-play-read-only-v1' ||
+              config.local !== false || config.pageOrigin !== 'https://anmilited.github.io' ||
+              config.apiOrigin !== c.apiOrigin || !isDeepStrictEqual(config.identity,c.identity)) throw Error('publication_denied');
+          JS
       - name: Upload only isolated static panel
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:

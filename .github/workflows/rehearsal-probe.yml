@@ -1,23 +1,27 @@
-name: Fixed public rehearsal probe
+name: Fixed Step 2B probe
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [protected, public]
+        options: [closed, panel, revoked, expired, withdrawn]
         required: true
 permissions:
   contents: read
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        os: ${{ fromJSON(inputs.mode == 'panel' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     env:
       MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install pinned browser harness outside the static site
-        if: inputs.mode == 'public'
+        if: inputs.mode == 'panel' && runner.os == 'Linux'
         run: npm install --prefix "$RUNNER_TEMP/nyan-probe-deps" --ignore-scripts --no-audit --no-fund playwright@1.58.2
-      - name: Probe only fixed closed API and independent Pages screen
-        run: node scripts/public-probe.mjs
+      - name: Probe only fixed Step 2B targets inside the scheduled window
+        run: node scripts/replay-probe.mjs
