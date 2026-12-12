@@ -50,6 +50,24 @@ jobs:
                 name, http: r.status, pass, at: new Date().toISOString(),
               }));
             }
+            if (process.env.STAGE === 'withdrawn') {
+              const report = {};
+              for (const [name, host] of Object.entries(hosts)) {
+                for (const path of ['/api/research-report','/api/synthetic-replay']) {
+                  const r = await fetch('https://' + host + path, { credentials:'omit', redirect:'manual', signal:AbortSignal.timeout(8000) });
+                  report[name + path] = r.status;
+                  failed ||= r.status !== 404;
+                }
+              }
+              for (const path of ['panel/','panel/index.html','panel/index.html?rehearsal=6beec410',
+                  'panel/config.mjs','panel/panel.mjs','panel/style.css','source.json']) {
+                const r = await fetch('https://anmilited.github.io/nyan-play-api-rehearsal-ui/' + path,
+                  { credentials:'omit', redirect:'manual', signal:AbortSignal.timeout(8000) });
+                report[path] = r.status;
+                failed ||= r.status !== 404;
+              }
+              console.log('::notice title=Step 2B withdrawal::' + JSON.stringify(report));
+            }
             if (failed) throw Error('isolation_unverified');
           }
           if (process.env.STAGE === 'final') {
