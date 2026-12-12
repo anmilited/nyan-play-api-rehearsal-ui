@@ -4,8 +4,27 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 const config = JSON.parse(await readFile(new URL('../rehearsal-control.json', import.meta.url)));
 const repo = 'anmilited/nyan-play-api-rehearsal-ui';
 if (config.repository !== repo || !/^prj_[A-Za-z0-9]+$/.test(config.projectId) ||
-    config.projectName !== 'nyan-play-tokenless-qa-20261212' ||
+    config.projectName !== 'nyan-play-replay-step2b' ||
+    !/^pol_[a-z0-9-]+$/.test(config.policyId) ||
+    !/^https:\/\/nyan-play-replay-step2b-[a-z0-9]+-anmilited-2762\.vercel\.app$/.test(config.apiOrigin) ||
     config.teamId !== 'team_qNf03ayJSdjEf9rouvt50iiL') throw Error('invalid_fixed_target');
+const start = Date.parse(config.publicStart);
+const cutoff = start + 20 * 60000;
+function checkClock() {
+  if (!Number.isSafeInteger(start) || new Date(start).toISOString() !== config.publicStart ||
+      Date.parse(process.env.DEADLINE) !== cutoff || start - Date.now() < 60000 ||
+      start - Date.now() > 300000) throw Error('invalid_deadline');
+}
+function isTarget(project) {
+  return project.id === config.projectId && project.name === config.projectName;
+}
+function previewOnly(env) {
+  return Array.isArray(env) && env.length === 2 &&
+    env.every(e => e.target?.length === 1 && e.target[0] === 'preview' &&
+      !e.gitBranch && !e.customEnvironmentIds?.length) &&
+    env.some(e => e.key === 'REPLAY_GITHUB_READ_TOKEN' && e.type === 'sensitive') &&
+    env.some(e => e.key === 'REPLAY_STATE');
+}
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const mode = process.argv[2];
 async function request(url, options = {}) {
@@ -60,16 +79,18 @@ async function verify() {
   const r = await vercel(`/v9/projects/${config.projectId}`);
   if (r.status !== 200) throw Error(`project_read_http_${r.status}`);
   const project = await r.json();
-  if (project.id !== config.projectId || project.name !== config.projectName ||
-      project.ssoProtection?.deploymentType !== 'all' || (project.env || []).length !== 0 || project.link) throw Error('project_guard_failed');
+  if (!isTarget(project) ||
+      project.ssoProtection?.deploymentType !== 'all' || !previewOnly(project.env) || project.link) throw Error('project_guard_failed');
   const p = await github('GET');
   if (p.status !== 200 || (await p.json()).build_type !== 'workflow') throw Error(`pages_guard_http_${p.status}`);
   return project;
 }
 async function cleanup() {
   await authenticate();
-  const result = {};
-  for (let attempt = 0; attempt < 3; attempt++) {
+  const target = await vercel(`/v9/projects/${config.projectId}`);
+  if (target.status !== 404 && (target.status !== 200 || !isTarget(await target.json()))) throw Error('wrong_project');
+  const result = { protectionRestoreStatus: target.status };
+  for (let attempt = 0; target.status !== 404 && attempt < 3; attempt++) {
     const r = await vercel(`/v9/projects/${config.projectId}`, 'PATCH', { ssoProtection: { deploymentType: 'all' } });
     result.protectionRestoreStatus = r.status;
     if ([200, 404].includes(r.status)) break;
@@ -81,7 +102,10 @@ async function cleanup() {
   if (config.apiOrigin) {
     const anonymous = await fetch(config.apiOrigin + '/source.json', { redirect: 'manual', signal: AbortSignal.timeout(15000) });
     result.anonymousStatus = anonymous.status;
-    result.anonymousBlocked = [401, 403, 404, 410].includes(anonymous.status) || (anonymous.status >= 300 && anonymous.status < 400);
+    const location = anonymous.headers.get('location');
+    result.anonymousBlocked = [401, 403, 404, 410].includes(anonymous.status) ||
+      (anonymous.status >= 300 && anonymous.status < 400 &&
+       !!location && new URL(location, config.apiOrigin).origin === 'https://vercel.com');
   }
   await evidence('cleanup', result);
   if (![200, 404].includes(result.protectionRestoreStatus) || !result.protectionAll || (config.apiOrigin && !result.anonymousBlocked)) throw Error('cleanup_not_verified');
@@ -93,24 +117,28 @@ try {
     await evidence('preflight', { result: 'PASS', mechanism: 'project-specific-sso-restore-and-404-pages-deployment' });
   } else if (mode === 'verify') {
     await verify();
-    const deadline = Date.parse(process.env.DEADLINE);
-    if (!Number.isFinite(deadline) || deadline - Date.now() < 300000 || deadline - Date.now() > 1500000) throw Error('invalid_deadline');
+    checkClock();
+    const deadline = cutoff;
     await evidence('armed', { result: 'ARMED', deadline: new Date(deadline).toISOString() });
   } else if (mode === 'wait') {
-    const deadline = Date.parse(process.env.DEADLINE);
-    if (!Number.isFinite(deadline) || deadline - Date.now() > 1500000) throw Error('invalid_deadline');
+    const deadline = cutoff;
+    if (!Number.isSafeInteger(deadline) || deadline - Date.now() > 1500000) throw Error('invalid_deadline');
     while (Date.now() < deadline) await sleep(Math.min(15000, deadline - Date.now()));
     await cleanup();
   } else if (mode === 'cleanup') await cleanup();
   else if (mode === 'check-ui') {
-    let status;
+    const paths = ['panel/', 'panel/index.html', 'panel/index.html?rehearsal=6beec410',
+      'panel/panel.mjs', 'panel/config.mjs', 'panel/style.css', 'source.json'];
+    const base = 'https://anmilited.github.io/nyan-play-api-rehearsal-ui/';
     for (let attempt = 0; attempt < 12; attempt++) {
-      status = (await request('https://anmilited.github.io/nyan-play-api-rehearsal-ui/panel/')).status;
-      if (status === 404) break;
+      const statuses = await Promise.all(paths.map(async path => (await request(base + path)).status));
+      if (statuses.every(status => status === 404)) {
+        await evidence('ui-closed', { statuses, result: 'PASS' });
+        break;
+      }
+      if (attempt === 11) throw Error('ui_still_public');
       await sleep(5000);
     }
-    await evidence('ui-closed', { status, result: status === 404 ? 'PASS' : 'FAIL' });
-    if (status !== 404) throw Error('ui_still_public');
   }
   else throw Error('invalid_mode');
 } catch (error) {

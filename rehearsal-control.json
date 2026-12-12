@@ -1,8 +1,9 @@
 {
   "repository": "anmilited/nyan-play-api-rehearsal-ui",
   "teamId": "team_qNf03ayJSdjEf9rouvt50iiL",
-  "projectId": "prj_ObQofRYuXGpgiuNDR4ITGRUZ8Mf6",
-  "projectName": "nyan-play-tokenless-qa-20261212",
-  "policyId": "pol_4ef607e8-2a15-433c-8dd8-fdb6c3361849",
-  "apiOrigin": "https://nyan-play-tokenless-qa-20261212-4ul2y4imx-anmilited-2762.vercel.app"
+  "projectId": "prj_BNcN32rE4s1xawrIGCXFJgCyjZhl",
+  "projectName": "nyan-play-replay-step2b",
+  "policyId": "pol_10f30f0b-777a-489f-8ae7-bf53bd0acfd4",
+  "apiOrigin": "https://nyan-play-replay-step2b-y3awb97kn-anmilited-2762.vercel.app",
+  "publicStart": "2000-01-01T00:00:00.000Z"
 }
