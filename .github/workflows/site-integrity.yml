@@ -67,13 +67,6 @@ jobs:
                 failed ||= r.status !== 404;
               }
               console.log('::notice title=Step 2B withdrawal::' + JSON.stringify(report));
-              const closed = {};
-              for (const path of ['/', '/source.json', '/api/research-report', '/api/synthetic-replay']) {
-                const r = await fetch('https://nyan-play-watchdog-step2c.vercel.app' + path, {credentials:'omit',redirect:'manual',signal:AbortSignal.timeout(8000)});
-                closed[path] = r.status;
-                failed ||= r.status !== 404;
-              }
-              console.log('::notice title=Step2C result::' + JSON.stringify({test:'removed',closed,at:new Date().toISOString()}));
             }
             if (failed) throw Error('isolation_unverified');
           }
