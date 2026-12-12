@@ -79,8 +79,19 @@ async function verify() {
   const r = await vercel(`/v9/projects/${config.projectId}`);
   if (r.status !== 200) throw Error(`project_read_http_${r.status}`);
   const project = await r.json();
-  if (!isTarget(project) ||
-      project.ssoProtection?.deploymentType !== 'all' || !previewOnly(project.env) || project.link) throw Error('project_guard_failed');
+  if (!isTarget(project)) throw Error('project_identity_failed');
+  if (project.ssoProtection?.deploymentType !== 'all') throw Error('project_protection_failed');
+  if (project.link) throw Error('unexpected_git_link');
+  let metadata = project.env;
+  if (metadata == null || (Array.isArray(metadata) && !metadata.length)) {
+    // The project response may omit env metadata for short-lived credentials.
+    // Same scoped identity, no decryption. Require both exact Preview entries.
+    const policy = await request(`https://api.vercel.com/v10/projects/${config.projectId}/env?teamId=${config.teamId}&decrypt=false`,
+      {headers:{Authorization:`Bearer ${accessToken}`}});
+    if (policy.status !== 200) throw Error(`env_metadata_http_${policy.status}`);
+    metadata = (await policy.json()).envs;
+  }
+  if (!previewOnly(metadata)) throw Error('env_scope_failed');
   const p = await github('GET');
   if (p.status !== 200 || (await p.json()).build_type !== 'workflow') throw Error(`pages_guard_http_${p.status}`);
   return project;
