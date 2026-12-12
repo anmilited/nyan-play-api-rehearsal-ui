@@ -4,8 +4,8 @@ import {spawn} from 'node:child_process';
 import {createHash,createPublicKey,verify} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
 const config=JSON.parse(await readFile('step2c-isolated.json'));
-const pk=Buffer.from('MCowBQYDK2VwAyEAHa4-khY9sr584fJJcQI8jBBqfKUCSCMM3u6rOyxyOIk','base64url');
-const pin='256611a7003b71a77fc72ac84439814ddc552c57ce3aa719ce357d2afd378768';
+const pk=Buffer.from('MCowBQYDK2VwAyEA9w6XxFppqVcN1QX3J0-l5UmbCJ-Bl4E26zRyWWw-0Qs','base64url');
+const pin='ecb26d2750c5f6623eb90596d8438075f2852e32c55ea1f166dc0a1439e45ce3';
 const id=config.projectId,path='/v9/projects/'+id,mode=process.argv[2];
 function ensure(value){if(!value) throw Error('blocked')}
 ensure(config.teamId==='team_qNf03ayJSdjEf9rouvt50iiL' && /^prj_[A-Za-z0-9]+$/.test(id) && /^pol_[a-z0-9-]+$/.test(config.policyId));
@@ -81,20 +81,29 @@ async function stall(test){
   ensure(signal==='SIGKILL' && ready);
   event(test,{signal,ms:Date.now()-started});
 }
-async function observe(){
+async function observe(baseline){
+  const receipt=await disconnect(baseline);
   let phase=0;
   const stop=Math.min(config.deadline,Date.now()+95000);
+  event('observation',{phase,...baseline});
+  phase++;
   while(Date.now()<stop){
     const value=await read();
     if(value.state===['default','marker','default'][phase]){
-      event('observation',{phase,...value});
+      const beforeExpiry=Date.now()<receipt.expires;
+      const matches=receipt.updatedAt===value.updatedAt && value.state===baseline.state;
+      event('observation',{phase,...value,beforeExpiry,matches,allow:false});
+      if(phase===1){
+        await close('signed_baseline_changed');
+        ensure(!matches && beforeExpiry);
+      }
       if(++phase===3) return;
     }
-    await sleep(2500);
+    await sleep(1000);
   }
   throw Error('sample_timeout');
 }
-async function disconnect(){
+async function disconnect(baseline){
   const run=process.env.GITHUB_RUN_ID,sha=process.env.GITHUB_SHA;
   const nonce=createHash('sha256').update(config.challenge+':'+run+':'+sha).digest('hex');
   const end=Math.min(Date.now()+90000,config.deadline);
@@ -108,11 +117,12 @@ async function disconnect(){
     const [body,sig]=raw.split('.').map(x=>Buffer.from(x,'base64url'));
     ensure(verify(null,body,createPublicKey({key:pk,format:'der',type:'spki'}),sig));
     const {issued}=JSON.parse(body.toString());
-    const {updatedAt}=await read();
+    const {updatedAt}=baseline||await read();
     const expected={schema:'step2c-no-deploy-negative-probe-v1',id,sha,run,nonce,updatedAt,sso:'all',deployments:0,issued,expires:issued+12000,allow:false};
     ensure(Number.isSafeInteger(issued) && body.equals(Buffer.from(JSON.stringify(expected))) &&
       issued<=Date.now() && Date.now()<expected.expires);
     event('negative_signature',{ageMs:Date.now()-issued,allow:false});
+    if(baseline) return expected;
     const began=Date.now();
     const next=await request('https://api.github.com/repos/anmilited/nyan-play-api-rehearsal-ui/contents/step2c-renew-'+run+'.txt?ref=main',
       {headers:{accept:'application/vnd.github.raw+json',authorization:'Bearer '+process.env.GH_TOKEN}});
@@ -137,8 +147,11 @@ try{
     await stall('subscribe_timeout');
     await close('timeout');
   }else if(mode==='observe'){
-    await observe();
+    ensure(status.state==='default');
+    await observe(status);
     await close('change_test_no_lease');
+    await stall('observe_timeout');
+    await stall('subscribe_timeout');
   }else if(mode==='disconnect'){
     await disconnect();
     await close('signer_lost');
