@@ -1,0 +1,41 @@
+name: Step 2C isolated preflight
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        type: choice
+        options: [backup, hang, observe, disconnect]
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: github-pages
+    env:
+      CASE: ${{ inputs.test }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm independent protected project read
+        run: node scripts/step2c-stop.mjs check
+      - name: Start wall clock backup independently
+        if: inputs.test == 'backup'
+        run: node scripts/step2c-stop.mjs backup
+      - name: Bound stalled synchronous adapters in disposable workers
+        if: inputs.test == 'hang'
+        run: node scripts/step2c-stop.mjs stall
+      - name: Simulate wedged runner for external cancellation
+        if: inputs.test == 'hang'
+        run: node -e 'Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,120000)'
+      - name: Observe provider directly
+        if: inputs.test == 'observe'
+        run: node scripts/step2c-stop.mjs observe
+      - name: Receive one diagnostic signature and require a fresh response
+        if: inputs.test == 'disconnect'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/step2c-stop.mjs disconnect
