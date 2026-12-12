@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [baseline, final]
+        options: [baseline, final, protected, withdrawn]
         default: baseline
 permissions: {}
 jobs:
@@ -27,6 +27,30 @@ jobs:
             const result = { site: name, status: r.status, bytes: bytes.byteLength,
               htmlSha256: createHash('sha256').update(Buffer.from(bytes)).digest('hex'), at: new Date().toISOString() };
             console.log(`::notice title=Sanitized site integrity::${JSON.stringify(result)}`);
+          }
+          if (process.env.STAGE === 'protected' || process.env.STAGE === 'withdrawn') {
+            const hosts = {
+              bootstrap: 'nyan-play-replay-step2b-2tc20pkbn-anmilited-2762.vercel.app',
+              projectAlias: 'nyan-play-replay-step2b.vercel.app',
+              teamAlias: 'nyan-play-replay-step2b-anmilited-2762.vercel.app',
+              pilot: 'nyan-play-replay-step2b-y3awb97kn-anmilited-2762.vercel.app',
+            };
+            let failed = false;
+            for (const [name, host] of Object.entries(hosts)) {
+              const r = await fetch('https://' + host + '/source.json', {
+                credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(12000),
+              });
+              const location = r.headers.get('location');
+              const guarded = r.status === 401 || r.status === 403 ||
+                (r.status >= 300 && r.status < 400 && !!location && new URL(location).origin === 'https://vercel.com');
+              const pass = process.env.STAGE === 'protected' && name === 'pilot'
+                ? guarded : [404,410].includes(r.status);
+              failed ||= !pass;
+              console.log('::notice title=Step 2B isolation::' + JSON.stringify({
+                name, http: r.status, pass, at: new Date().toISOString(),
+              }));
+            }
+            if (failed) throw Error('isolation_unverified');
           }
           if (process.env.STAGE === 'final') {
             const targets = {
